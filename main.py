@@ -240,3 +240,31 @@ print(my_string.isprintable()) # True checks if all characters in the string are
 print(my_string.encode()) # b'Hello World' returns the string encoded as bytes
 print(my_string.format()) # Hello World returns the string formatted using the specified format string
 print(my_string.format_map({"name": "John"})) # Hello World returns the string formatted using the specified mapping
+
+#switch case is not available in python but we can simulate it using if else statements
+def switch_case(case):
+    if case == 1:
+        return "Case 1"
+    elif case == 2:
+        return "Case 2"
+    elif case == 3:
+        return "Case 3"
+    else:
+        return "Default case"
+#also from python 3.10 we can use match case statements
+def match_case(case):
+    match case:
+        case 1:
+            return "Case 1"
+        case 2:
+            return "Case 2"
+        case 3:
+            return "Case 3"
+        case _:
+            return "Default case"   
+
+#Walrus operator is available from python 3.8 and it allows us to assign a value to a variable as part of an expression
+#example
+if (n := len(my_string)) > 10:
+    print(f"The length of the string is {n} which is greater than 10")
+
