@@ -6,7 +6,7 @@ print(is_adult)
 #Age Calculator
 """
 birth_year = input("Enter your birth year: ")
-found_age = 2026 - int(birth_year)
+found_age = 2026 - int(birth_year) //typecasting birth_year to int because input() returns a string
 print("Your age is " + str(found_age))
 """
 #sum calculator
@@ -14,13 +14,13 @@ print("Your age is " + str(found_age))
 num1 = input("Enter first number: ")
 num2 = input("Enter second number: ")
 sum = int(num1) + float(num2)
-print("The sum of " + num1 + " and " + num2 + " is " + str(sum))
+print("The sum of " + num1 + " and " + num2 + " is " + str(sum)) //typecasting sum to string because we cannot concatenate string and int/float
 '''
 #String operations
 name = "python programming first phase"
-print(name.capitalize())
-print(name.upper())
-print(name.lower())
+print(name.capitalize()) #returns the string with the first character capitalized
+print(name.upper()) #returns the string in uppercase
+print(name.lower()) #returns the string in lowercase
 print(name.title()) #returns the string with the first character of each word capitalized
 print(name.strip('p')) #returns the string with the specified characters removed from the beginning and end
 print(name.replace("first", "second")) #returns the string with the specified substring replaced
@@ -31,7 +31,7 @@ print(name.startswith("python")) #returns True if the string starts with the sub
 print(name.endswith("phase")) #returns True if the string ends with the substring
 print(name.isalpha()) #returns True if all characters in the string are alphabetic
 print(name.isdigit()) #returns True if all characters in the string are digits
-print(name.isalnum()) #returns True if all characters in the string are alphanumeric
+print(name.isalnum()) #returns True if all characters in the string are alphanumeric that is, alphabetic and numeric
 print(name.islower()) #returns True if all characters in the string are lowercase
 print(name.isupper()) #returns True if all characters in the string are uppercase
 print(name.isspace()) #returns True if all characters in the string are whitespace
@@ -46,9 +46,9 @@ print(name.center(50, "-")) #returns a string centered in a field of the specifi
 print(name.ljust(50, "-")) #returns a string left-justified in a field of the specified width
 print(name.rjust(50, "-")) #returns a string right-justified in a field of the specified width
 print(name.zfill(50)) #returns a string left-padded with zeros to the specified width
-print(name.isprintable()) #returns True if all characters in the string are printable
+print(name.isprintable()) #returns True if all characters in the string are printable meaning that they can be displayed on the screen
 
-#Functions
+#Functions with default parameters
 def abc(abc = "abc"):
     print(abc)
 
@@ -71,7 +71,7 @@ print(num1 > 5) # True
 print(num1 < 5) # False
 print(num1 >= 5) # True
 print(num1 <= 5) # False
-x = 3 == 2
+x = 3 == 2 # False and x will be assigned the value of the expression 3 == 2 which is False
 print(x) # False
 
 #Logical operators
@@ -200,7 +200,7 @@ print(my_set.issubset({1, 2, 5, 6})) # True checks if the first set is a subset 
 print(my_set.issuperset({1, 2})) # True checks if the first set is a superset of the second set
 print(my_set.isdisjoint({7, 8, 9})) # True checks if the first set has no elements in common with the second set
 print(my_set.copy()) # {1, 2, 5, 6} returns a shallow copy of the set
-print(my_set.clear()) # removes all elements from the set
+print(my_set.clear()) # removes all elements from the set and returns None
 print(my_set) # set() returns an empty set
 
 #string in python are immutable sequences of characters. They are used to store and manipulate text.
@@ -252,6 +252,7 @@ def switch_case(case):
     else:
         return "Default case"
 #also from python 3.10 we can use match case statements
+'''
 def match_case(case):
     match case:
         case 1:
@@ -262,9 +263,192 @@ def match_case(case):
             return "Case 3"
         case _:
             return "Default case"   
+'''
 
 #Walrus operator is available from python 3.8 and it allows us to assign a value to a variable as part of an expression
 #example
 if (n := len(my_string)) > 10:
-    print(f"The length of the string is {n} which is greater than 10")
+    print(f"The length of the string is {n} which is greater than 10") #here f-string is used to format the string and {n} is replaced with the value of n
+
+#arrays in python are available through the array module and they are used to store multiple values of the same type in a single variable
+import array as arr
+my_array = arr.array('i', [1, 2, 3, 4, 5]) # 'i' indicates that the array will hold integers
+print(my_array)
+
+#slices in python are used to access a range of elements in a sequence type like list, tuple, string etc.
+my_list = [1, 2, 3, 4, 5]
+print(my_list[1:4]) # [2, 3, 4] returns a sublist from index 1 to 4 (not including 4)
+print(my_list[:3]) # [1, 2, 3] returns a sublist from the beginning of the list to index 3 (not including 3)
+print(my_list[2:]) # [3, 4, 5] returns a sublist from index 2 to the end of the list
+print(my_list[::2]) # [1, 3, 5] returns every second element of the list
+print(my_list[::-1]) # [5, 4, 3, 2, 1] returns the list in reverse order
+
+#Enumerate in python is a built-in function that allows us to iterate over a sequence and get the index and value of each element in the sequence
+my_list = ['a', 'b', 'c', 'd', 'e']
+for index, value in enumerate(my_list):
+    print(f"Index: {index}, Value: {value}") #here f-string is used to format the string and {index} and {value} are replaced with the values of index and value respectively
+
+#Zip in python is a built-in function that allows us to iterate over multiple sequences in parallel and get the corresponding elements from each sequence
+list1 = [1, 2, 3, 4, 5]
+list2 = ['a', 'b', 'c', 'd', 'e']
+for num, char in zip(list1, list2):
+    print(f"Number: {num}, Character: {char}") #here f-string is used to format the string and {num} and {char} are replaced with the values of num and char respectively
+
+#list comprehension in python is a concise way to create lists using a single line of code
+squared_list = [x**2 for x in range(10)] # creates a list of squares of numbers from 0 to 9
+print(squared_list) # [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
+even_list = [x for x in range(10) if x % 2 == 0] # creates a list of even numbers from 0 to 9
+print(even_list) # [0, 2, 4, 6, 8]
+
+#lambda functions in python are anonymous functions that can have any number of arguments but only one expression. They are used to create small, throwaway functions without having to give them a name.
+#example
+add = lambda x, y: x + y # creates a lambda function that adds two numbers
+print(add(5, 3)) # 8 
+
+factorial = lambda n: 1 if n == 0 else n * factorial(n - 1) # creates a recursive lambda function that calculates the factorial of a number
+print(factorial(5)) # 120 
+
+#Exceptions in python are errors that occur during the execution of a program. They can be handled using try and except blocks.
+try:
+    num = int(input("Enter a number: "))
+    print(f"You entered {num}")
+except ValueError:
+    print("Invalid input. Please enter a valid number.")
+
+
+#File handling in python is done using the built-in open() function. It allows us to read from and write to files.
+#example
+try:
+    with open("test.txt", "r") as file:
+        content = file.read()
+        print(content)
+except FileNotFoundError:
+    print("File not found. Please check the file path and try again.")
+
+#Range in python is a built-in function that generates a sequence of numbers. It can take one, two, or three arguments.
+#example
+for i in range(5): # generates numbers from 0 to 4
+    print(i)
+for i in range(1, 6): # generates numbers from 1 to 5
+    print(i)
+for i in range(1, 10, 2): # generates odd numbers from 1 to 9
+    print(i)
+
+#Modules in python are files that contain Python code. They can define functions, classes, and variables that can be used in other Python programs. We can import modules using the import statement.
+#example
+import math
+print(math.sqrt(16)) # 4.0 returns the square root of 16
+print(math.pi) # 3.141592653589793 returns the value of pi
+import random
+print(random.randint(1, 10)) # returns a random integer between 1 and 10 (inclusive)
+import datetime
+print(datetime.datetime.now()) # returns the current date and time
+import os
+print(os.getcwd()) # returns the current working directory
+import sys
+print(sys.version) # returns the version of Python that is currently being used
+
+
+#Unpacking in python is a feature that allows us to assign values from a sequence to multiple variables in a single line of code. It can be used with lists, tuples, and other iterable objects.
+#example
+my_list = [1, 2, 3]
+a, b, c = my_list # unpacks the values of the list into variables a, b, and c
+print(a) # 1
+print(b) # 2
+print(c) # 3 
+
+#functions returning values in python are functions that return a value to the caller. They can be used to perform calculations or return data from a function.
+#example
+def add(x, y):
+    return x + y # returns the sum of x and y
+result = add(5, 3) # calls the add function and assigns the return value to the variable result
+print(result) # 8 
+
+#function returning multiple values in python are functions that return multiple values to the caller. They can be used to return multiple pieces of data from a function.
+#example
+def get_name_and_age():
+    name = "John"
+    age = 30
+    return name, age # returns a tuple containing the name and age
+name, age = get_name_and_age() # unpacks the tuple into variables name and age
+print(name) # John
+print(age) # 30
+
+# *args in python is a feature that allows us to pass a variable number of arguments to a function. It can be used to create functions that can accept any number of arguments.
+#example
+def my_function(*args):
+    for arg in args:
+        print(arg) # prints each argument passed to the function
+my_function(1, 2, 3) # calls the function with three arguments
+
+# **kwargs in python is a feature that allows us to pass a variable number of keyword arguments to a function. It can be used to create functions that can accept any number of keyword arguments.
+#example
+def my_function(**kwargs):
+    for key, value in kwargs.items():
+        print(f"{key}: {value}") # prints each keyword argument passed to the function
+my_function(name="John", age=30) # calls the function with two keyword arguments
+
+#Dictionary comprehension in python is a concise way to create dictionaries using a single line of code. It can be used to create dictionaries from lists, tuples, or other iterable objects.
+#example
+my_list = [1, 2, 3, 4, 5]
+my_dict = {x: x**2 for x in my_list} # creates a dictionary where the keys are the elements of the list and the values are the squares of the keys
+print(my_dict) # {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+
+#Set comprehension in python is a concise way to create sets using a single line of code. It can be used to create sets from lists, tuples, or other iterable objects.
+#example
+my_list = [1, 2, 3, 4, 5]
+my_set = {x**2 for x in my_list} # creates a set where the elements are the squares of the elements of the list
+print(my_set) # {1, 4, 9, 16, 25}
+
+# Generators in python are a way to create iterators in a more concise and memory-efficient way. They can be used to generate a sequence of values on-the-fly without having to store them in memory.
+#example
+def my_generator():
+    for i in range(5):
+        yield i # yields the next value in the sequence
+for value in my_generator(): # iterates over the values generated by the generator
+    print(value) # prints each value generated by the generator
+
+#Decorators in python are a way to modify the behavior of a function or class. They can be used to add functionality to existing functions or classes without having to modify their code.
+#example
+def my_decorator(func):
+    def wrapper():
+        print("Before the function is called.")
+        func() # calls the original function
+        print("After the function is called.")
+    return wrapper # returns the wrapper function
+@my_decorator # applies the decorator to the function
+def my_function():
+    print("The function is called.")
+my_function() # calls the decorated function
+
+#map in python is a built-in function that allows us to apply a function to each element of an iterable and return a new iterable with the results. It can be used to transform data in a concise and efficient way.
+#example
+my_list = [1, 2, 3, 4, 5]
+def square(x):
+    return x**2 # returns the square of x
+squared_list = list(map(square, my_list)) # applies the square function to each element of the list and returns a new list with the results
+print(squared_list) # [1, 4, 9, 16, 25]
+
+#filter in python is a built-in function that allows us to filter elements of an iterable based on a condition and return a new iterable with the elements that satisfy the condition. It can be used to extract data from a collection in a concise and efficient way.
+#example
+my_list = [1, 2, 3, 4, 5]
+def is_even(x):
+    return x % 2 == 0 # returns True if x is even, False otherwise
+even_list = list(filter(is_even, my_list)) # filters the list to only include even numbers and returns a new list with the results
+print(even_list) # [2, 4]   
+
+#sorted in python is a built-in function that allows us to sort elements of an iterable and return a new sorted iterable. It can be used to order data in a concise and efficient way.
+#example
+my_list = [5, 2, 3, 1, 4]
+sorted_list = sorted(my_list) # sorts the list in ascending order and returns a new list
+print(sorted_list) # [1, 2, 3, 4, 5]
+sorted_list_desc = sorted(my_list, reverse=True) # sorts the list in descending order and returns a new list
+print(sorted_list_desc) # [5, 4, 3, 2, 1]
+
+#any in python is a built-in function that allows us to check if any element of an iterable is True. It can be used to check for the presence of a condition in a collection in a concise and efficient way.
+#example
+my_list = [0, 1, 2, 3, 4]
+print(any(my_list)) # True checks if any element of the list is True  
+
+
 
