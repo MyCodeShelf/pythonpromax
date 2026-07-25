@@ -13,7 +13,7 @@ print("Your age is " + str(found_age))
 '''
 num1 = input("Enter first number: ")
 num2 = input("Enter second number: ")
-sum = int(num1) + float(num2)
+total = int(num1) + float(num2)
 print("The sum of " + num1 + " and " + num2 + " is " + str(sum)) #typecasting sum to string because we cannot concatenate string and int/float
 '''
 #String operations
@@ -448,7 +448,27 @@ print(sorted_list_desc) # [5, 4, 3, 2, 1]
 #any in python is a built-in function that allows us to check if any element of an iterable is True. It can be used to check for the presence of a condition in a collection in a concise and efficient way.
 #example
 my_list = [0, 1, 2, 3, 4]
-print(any(my_list)) # True checks if any element of the list is True  
+print(any(my_list)) # True checks if any element of the list is True
+
+#Remaining points to be covered OOPs concepts
+'''
+Class
+Object
+Constructor (__init__)
+self
+Inheritance
+Method overriding
+all()
+collections.Counter
+defaultdict
+deque
+heapq
+itertools
+enumerate vs range
+Mutable vs immutable
+is vs ==
+Shallow copy vs deep copy (copy module)
+'''
 
 
 
