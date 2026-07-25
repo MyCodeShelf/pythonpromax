@@ -6,7 +6,7 @@ print(is_adult)
 #Age Calculator
 """
 birth_year = input("Enter your birth year: ")
-found_age = 2026 - int(birth_year) //typecasting birth_year to int because input() returns a string
+found_age = 2026 - int(birth_year) #typecasting birth_year to int because input() returns a string
 print("Your age is " + str(found_age))
 """
 #sum calculator
@@ -14,7 +14,7 @@ print("Your age is " + str(found_age))
 num1 = input("Enter first number: ")
 num2 = input("Enter second number: ")
 sum = int(num1) + float(num2)
-print("The sum of " + num1 + " and " + num2 + " is " + str(sum)) //typecasting sum to string because we cannot concatenate string and int/float
+print("The sum of " + num1 + " and " + num2 + " is " + str(sum)) #typecasting sum to string because we cannot concatenate string and int/float
 '''
 #String operations
 name = "python programming first phase"
