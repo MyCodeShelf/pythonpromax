@@ -1,6 +1,7 @@
 print("Hello World")
 #age = input("Enter age: ")
-#print(f"Your age is {age}")
+#print(f"Your age is {age}") #f
+print(input("Enter your name: ")) # this will print the name entered by the user
 is_adult = True
 print(is_adult)
 #Age Calculator
@@ -13,7 +14,7 @@ print("Your age is " + str(found_age))
 '''
 num1 = input("Enter first number: ")
 num2 = input("Enter second number: ")
-total = int(num1) + float(num2)
+total = int(num1) + float(num2) #
 print("The sum of " + num1 + " and " + num2 + " is " + str(total)) #typecasting sum to string because we cannot concatenate string and int/float
 '''
 #String operations
