@@ -14,7 +14,7 @@ print("Your age is " + str(found_age))
 num1 = input("Enter first number: ")
 num2 = input("Enter second number: ")
 total = int(num1) + float(num2)
-print("The sum of " + num1 + " and " + num2 + " is " + str(sum)) #typecasting sum to string because we cannot concatenate string and int/float
+print("The sum of " + num1 + " and " + num2 + " is " + str(total)) #typecasting sum to string because we cannot concatenate string and int/float
 '''
 #String operations
 name = "python programming first phase"
@@ -49,10 +49,10 @@ print(name.zfill(50)) #returns a string left-padded with zeros to the specified 
 print(name.isprintable()) #returns True if all characters in the string are printable meaning that they can be displayed on the screen
 
 #Functions with default parameters
-def abc(abc = "abc"):
-    print(abc)
+def greet(message = "Hello"):
+    print(message)
 
-abc("main")
+greet("Good Day")
 
 #Arithmetic operations
 num1 = 10 
@@ -65,6 +65,7 @@ num1 **= 2 # num1 = num1 ** 2 (exponentiation i.e. num1 raised to the power of 2
 print(num1)
 
 #Comparison operators
+num1 = 10
 print(num1 == 10) # True
 print(num1 != 10) # False
 print(num1 > 5) # True
@@ -159,8 +160,7 @@ print(my_tuple + (6, 7, 8)) # (1, 2, 3, 4, 5, 6, 7, 8) concatenates two tuples
 print(my_tuple * 2) # (1, 2, 3, 4, 5, 1, 2, 3, 4, 5) repeats the tuple twice
 print(my_tuple[::-1]) # (5, 4, 3, 2, 1) reverses the tuple
 print(my_tuple[::2]) # (1, 3, 5) returns every second element of the tuple
-print
-(my_tuple[1::2]) # (2, 4) returns every second element of the tuple starting from index 1
+print(my_tuple[1::2]) # (2, 4) returns every second element of the tuple starting from index 1
 print(my_tuple[1:4]) # (2, 3, 4) returns a subtuple from index 1 to 4 (not including 4)
 
 #dictionary in python are unordered collections of key-value pairs. They are mutable and can be changed after creation.
@@ -469,6 +469,19 @@ Mutable vs immutable
 is vs ==
 Shallow copy vs deep copy (copy module)
 '''
+
+#all in python is a built-in function that allows us to check if all elements of an iterable are True. It can be used to check for the presence of a condition in a collection in a concise and efficient way.
+#example
+my_list = [1, 2, 3, 4, 5]
+print(all(my_list)) # True checks if all elements of the list are True 
+
+#File handling in python is done using the built-in open() function. It allows us to read from and write to files. We can use the with statement to automatically close the file after we are done with it.
+#example
+try:
+    with open("test.txt", "w") as file: # opens the file in write mode
+        file.write("Hello World") # writes to the file
+except FileNotFoundError:
+    print("File not found. Please check the file path and try again.")
 
 
 
